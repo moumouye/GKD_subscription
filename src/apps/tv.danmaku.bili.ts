@@ -107,5 +107,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 108,
+      name: '功能类-负反馈不感兴趣',
+      desc: '在相关推荐视频更多操作弹窗中，自动点击【不感兴趣】',
+      rules: [
+        {
+          matches: [
+            '@[clickable=true] > [text="不感兴趣"][visibleToUser=true]',
+          ],
+          action: 'clickCenter',
+        },
+      ],
+    },
   ],
 });
