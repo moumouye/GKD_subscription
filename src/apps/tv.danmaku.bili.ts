@@ -95,14 +95,13 @@ export default defineGkdApp({
       rules: [
         {
           fastQuery: true,
-          activityIds: [
-            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
-          ],
           matches: [
-            '@[clickable=true] > [text="不喜欢此商品"]',
+            '[text="屏蔽推广"][visibleToUser=true]',
+            '@[clickable=true] > [text="不喜欢此商品"][visibleToUser=true]',
           ],
           snapshotUrls: [
             'https://i.gkd.li/i/1794373214957',
+            'https://i.gkd.li/i/1798387789461',
           ],
         },
       ],
@@ -111,12 +110,20 @@ export default defineGkdApp({
       key: 108,
       name: '功能类-负反馈不感兴趣',
       desc: '在相关推荐视频更多操作弹窗中，自动点击【不感兴趣】',
+      exampleUrls: [
+        'https://raw.githubusercontent.com/moumouye/GKD_subscription/main/assets/screenshots/tv.danmaku.bili/108.png',
+      ],
       rules: [
         {
           matches: [
-            '@[clickable=true] > [text="不感兴趣"][visibleToUser=true]',
+            '[vid="content_layout"] > [vid="container"] > [name="androidx.compose.ui.platform.ComposeView"] > View > View > View > View[childCount=2] > [clickable=true][index=0] > [text="添加至稍后再看"][visibleToUser=true]',
+            '[vid="content_layout"] > [vid="container"] > [name="androidx.compose.ui.platform.ComposeView"] > View > View > View > View[childCount=2] > @[clickable=true][index=1] > [text="不感兴趣"][visibleToUser=true]',
           ],
           action: 'clickCenter',
+          snapshotUrls: [
+            'https://i.gkd.li/i/1797352910628',
+            'https://i.gkd.li/i/1798472545949',
+          ],
         },
       ],
     },
